@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "blueguard-mcp-server"
+version = "0.1.0"
+description = "BlueGuard Security — BLE threat detection MCP server for AI assistants"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [
+  { name = "Philip S. Wright", email = "philip@blueguardsecurity.com" },
+]
+keywords = ["mcp", "bluetooth", "ble", "security", "threat-detection"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Information Technology",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Security",
+]
+dependencies = [
+  "mcp>=1.0.0",
+  "bleak>=0.22.0",
+  "pydantic>=2.0.0",
+]
+
+[project.scripts]
+blueguard-mcp-server = "blueguard_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/blueguard_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[tool.ruff]
+indent-width = 2
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.format]
+indent-style = "space"
